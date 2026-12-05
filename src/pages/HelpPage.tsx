@@ -6,6 +6,7 @@ import { AccordionItem } from '@/components/ui/Accordion'
 import { Badge } from '@/components/ui/Badge'
 import { Button, buttonClassName } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { Reveal } from '@/components/ui/Reveal'
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -163,13 +164,13 @@ export function HelpPage() {
                 }
               />
             ) : (
-              results.map((category) => (
-                <section
-                  key={category.id}
-                  id={category.id}
-                  aria-labelledby={`${category.id}-heading`}
-                  className="scroll-mt-24"
-                >
+              results.map((category, categoryIndex) => (
+                <Reveal key={category.id} delay={Math.min(categoryIndex, 3) * 50}>
+                  <section
+                    id={category.id}
+                    aria-labelledby={`${category.id}-heading`}
+                    className="scroll-mt-24"
+                  >
                   <div className="flex flex-col gap-1.5 border-b border-line pb-4">
                     <div className="flex items-center gap-2">
                       <h2
@@ -194,6 +195,7 @@ export function HelpPage() {
                     ))}
                   </div>
                 </section>
+              </Reveal>
               ))
             )}
 

@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { CheckIcon, InfoIcon, LockIcon, SparkIcon } from '@/components/ui/Icons'
 import { Modal } from '@/components/ui/Modal'
+import { Reveal } from '@/components/ui/Reveal'
 import { useToast } from '@/components/ui/Toast'
 import { faqCategories } from '@/data/faq'
 import { planComparison, plans, type Plan } from '@/data/plans'
@@ -85,7 +86,7 @@ export function PricingPage() {
             title="Compare the plans"
             description="The differences are deliberately small. You are paying for more room to work, not for a different studio."
           />
-          <div className="mt-8 overflow-x-auto rounded-lg border border-line">
+          <Reveal className="mt-8 overflow-x-auto rounded-lg border border-line">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">Plan comparison</caption>
               <thead>
@@ -120,13 +121,13 @@ export function PricingPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-line">
         <div className="container-marketing py-14 sm:py-16">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <Reveal className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div className="flex flex-col gap-3">
               <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-medium leading-tight text-paper">
                 What a credit buys.
@@ -174,7 +175,7 @@ export function PricingPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
