@@ -1,14 +1,16 @@
 export interface GenerateRequest {
+  model: string
   prompt: string
+  negativePrompt?: string
+  width?: number
+  height?: number
   steps?: number
-  seed?: number
+  guidance?: number
 }
 
 export interface GenerateResponse {
   image: string
   model: string
-  steps: number
-  seed: number | null
   durationMs: number
 }
 
@@ -40,41 +42,96 @@ export async function generateSingleImage(input: GenerateRequest): Promise<Gener
   return {
     image: payload.image,
     model: payload.model ?? '@cf/black-forest-labs/flux-1-schnell',
-    steps: payload.steps ?? input.steps ?? 4,
-    seed: payload.seed ?? input.seed ?? null,
     durationMs: payload.durationMs ?? 0,
   }
 }
 
 export async function generateImageBatch({
+  model,
   prompt,
+  negativePrompt,
+  width,
+  height,
   count,
   steps,
+  guidance,
   baseSeed,
 }: {
+  model: string
   prompt: string
+  negativePrompt?: string
+  width: number
+  height: number
   count: number
   steps: number
+  guidance: number
   baseSeed: number
 }): Promise<GeneratedAsset[]> {
-  const schnellSteps = Math.min(8, Math.max(1, Math.round(steps / 6)))
-
   const jobs = Array.from({ length: count }, (_, index) => {
     const itemSeed = baseSeed + index
     return generateSingleImage({
+      model,
       prompt,
-      steps: schnellSteps,
-      seed: itemSeed,
+      negativePrompt,
+      width,
+      height,
+      steps,
+      guidance,
     }).then((result) => ({
       id: `gen-${itemSeed}-${Date.now()}-${index}`,
       title: prompt.slice(0, 48) || 'Generated image',
       src: result.image,
       prompt,
-      seed: result.seed ?? itemSeed,
+      seed: itemSeed,
       durationMs: result.durationMs,
       isGenerated: true as const,
     }))
   })
 
   return Promise.all(jobs)
+}
+
+export async function cropDataUrlToAspectRatio(
+  dataUrl: string,
+  targetWidth: number,
+  targetHeight: number,
+): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => {
+      const targetRatio = targetWidth / targetHeight
+      const srcRatio = img.width / img.height
+
+      if (Math.abs(targetRatio - srcRatio) < 0.02) {
+        resolve(dataUrl)
+        return
+      }
+
+      let sx = 0
+      let sy = 0
+      let sw = img.width
+      let sh = img.height
+
+      if (srcRatio > targetRatio) {
+        sw = Math.round(img.height * targetRatio)
+        sx = Math.round((img.width - sw) / 2)
+      } else {
+        sh = Math.round(img.width / targetRatio)
+        sy = Math.round((img.height - sh) / 2)
+      }
+
+      const canvas = document.createElement('canvas')
+      canvas.width = targetWidth
+      canvas.height = targetHeight
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        resolve(dataUrl)
+        return
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetWidth, targetHeight)
+      resolve(canvas.toDataURL('image/png'))
+    }
+    img.onerror = () => resolve(dataUrl)
+    img.src = dataUrl
+  })
 }

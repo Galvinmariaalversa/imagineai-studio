@@ -23,7 +23,7 @@ import { Select } from '@/components/ui/Select'
 import { Textarea } from '@/components/ui/Textarea'
 import { useToast } from '@/components/ui/Toast'
 import { showcaseImages, type ShowcaseImage } from '@/data/showcase'
-import { generateImageBatch, type GeneratedAsset } from '@/lib/ai'
+import { cropDataUrlToAspectRatio, generateImageBatch, type GeneratedAsset } from '@/lib/ai'
 import { cn } from '@/lib/cn'
 
 type GenerationStatus = 'idle' | 'queued' | 'running' | 'finishing' | 'succeeded' | 'failed'
@@ -314,10 +314,19 @@ export function GeneratorPage() {
     timers.current = [stageTimer]
 
     try {
+      const combinedNegative = [negativePrompt.trim(), selectedStyle.negative]
+        .filter(Boolean)
+        .join(', ')
+
       const assets = await generateImageBatch({
+        model,
         prompt: fullPrompt,
+        negativePrompt: combinedNegative || undefined,
+        width: dims.width,
+        height: dims.height,
         count: Number(count),
         steps,
+        guidance,
         baseSeed: chosenSeed,
       })
 
@@ -365,15 +374,16 @@ export function GeneratorPage() {
     }
   }
 
-  function downloadImage(src: string, filename = `imagineai-${seed}.jpg`) {
+  async function downloadImage(src: string, filename = `imagineai-${seed}.png`) {
     if (src.startsWith('data:')) {
+      const exported = await cropDataUrlToAspectRatio(src, dims.width, dims.height)
       const link = document.createElement('a')
-      link.href = src
+      link.href = exported
       link.download = filename
       document.body.appendChild(link)
       link.click()
       link.remove()
-      showToast('Image downloaded', 'success')
+      showToast(`Downloaded ${dims.width}×${dims.height} image`, 'success')
       return
     }
     window.open(src, '_blank', 'noopener,noreferrer')
@@ -382,7 +392,7 @@ export function GeneratorPage() {
 
   function downloadAll() {
     resultImages.forEach((image, index) => {
-      downloadImage(image.src, `imagineai-${seed}-${index + 1}.jpg`)
+      void downloadImage(image.src, `imagineai-${seed}-${index + 1}.png`)
     })
   }
 
