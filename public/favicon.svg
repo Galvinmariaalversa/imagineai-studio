@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="imagine-grad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9175FF" />
+      <stop offset="55%" stop-color="#7C5CFF" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="#08090D" />
+  <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#232736" stroke-width="1.5" />
+  <path
+    d="M11 16V12.5C11 11.67 11.67 11 12.5 11H16M32 11H35.5C36.33 11 37 11.67 37 12.5V16M37 32V35.5C37 36.33 36.33 37 35.5 37H32M16 37H12.5C11.67 37 11 36.33 11 35.5V32"
+    fill="none"
+    stroke="#646C84"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M24 10.5L27.2 20.8L37.5 24L27.2 27.2L24 37.5L20.8 27.2L10.5 24L20.8 20.8Z"
+    fill="url(#imagine-grad)"
+  />
+  <circle cx="24" cy="24" r="2.6" fill="#08090D" />
+</svg>
