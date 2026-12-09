@@ -67,14 +67,14 @@ export function LandingPage() {
   return (
     <>
       <section className="safelight-glow relative overflow-hidden border-b border-line">
-        <div className="container-marketing grid gap-12 py-16 sm:py-20 min-[900px]:grid-cols-[1.05fr_0.95fr] min-[900px]:items-center min-[900px]:py-24">
-          <div className="flex flex-col gap-7">
+        <div className="container-marketing grid gap-10 py-12 sm:py-18 min-[900px]:grid-cols-[1.05fr_0.95fr] min-[900px]:items-center min-[900px]:py-24">
+          <div className="flex flex-col gap-6 sm:gap-7">
             <p className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
               <span className="size-1.5 rounded-full bg-safelight" aria-hidden="true" />
               Imagine Flux 1.1 · 10 free credits
             </p>
 
-            <h1 className="font-display text-[clamp(2.8rem,6.2vw,4.9rem)] font-bold leading-[0.96] tracking-tight text-paper">
+            <h1 className="font-display text-[clamp(2.25rem,6vw,4.75rem)] font-bold leading-[0.98] tracking-tight text-paper">
               Turn language into neural imagery.
             </h1>
 
@@ -384,11 +384,13 @@ export function LandingPage() {
               </Link>
             }
           />
-          <Reveal className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {showcaseImages.slice(3, 7).map((image, index) => (
-              <ImageCard key={image.id} image={image} index={index} />
+              <Reveal key={image.id} delay={index * 50}>
+                <ImageCard image={image} index={index} />
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -407,11 +409,13 @@ export function LandingPage() {
               </Link>
             }
           />
-          <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
-            {promptTemplates.slice(0, 3).map((prompt) => (
-              <PromptCard key={prompt.id} prompt={prompt} />
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {promptTemplates.slice(0, 3).map((prompt, index) => (
+              <Reveal key={prompt.id} delay={index * 55} className="h-full">
+                <PromptCard prompt={prompt} />
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -430,11 +434,13 @@ export function LandingPage() {
               </Link>
             }
           />
-          <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
-            {plans.map((plan) => (
-              <PlanCard key={plan.id} plan={plan} onChoose={() => navigate('/pricing')} />
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {plans.map((plan, index) => (
+              <Reveal key={plan.id} delay={index * 55} className="h-full">
+                <PlanCard plan={plan} onChoose={() => navigate('/pricing')} />
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 

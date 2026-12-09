@@ -49,12 +49,12 @@ export function Reveal({ children, delay = 0, className, variant = 'fade-up' }: 
       ref={ref}
       style={style}
       className={cn(
-        'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
+        'transition-[opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
         delay > 0 && 'delay-[var(--reveal-delay)]',
         visible
           ? 'translate-y-0 opacity-100'
           : variant === 'fade-up'
-            ? 'translate-y-4 opacity-0'
+            ? 'translate-y-3 opacity-0'
             : 'opacity-0',
         className,
       )}

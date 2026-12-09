@@ -223,6 +223,7 @@ export function GeneratorPage() {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const timers = useRef<number[]>([])
   const activeRunId = useRef(0)
+  const canvasRef = useRef<HTMLElement>(null)
 
   if (queryPrompt !== prevQueryPrompt) {
     setPrevQueryPrompt(queryPrompt)
@@ -308,6 +309,11 @@ export function GeneratorPage() {
     setDenoisingStep(0)
     setStartedAt(Date.now())
     setStatus('queued')
+
+    if (window.innerWidth < 1024) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      canvasRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }
 
     const stageTimer = window.setTimeout(() => {
       if (activeRunId.current === runId) setStatus('running')
@@ -817,7 +823,11 @@ export function GeneratorPage() {
           </div>
         </section>
 
-        <section aria-label="Canvas" className="flex min-h-[560px] flex-col overflow-hidden rounded-lg border border-line bg-surface/40">
+        <section
+          ref={canvasRef}
+          aria-label="Canvas"
+          className="scroll-mt-20 flex min-h-[460px] flex-col overflow-hidden rounded-lg border border-line bg-surface/40 lg:min-h-[560px]"
+        >
           <div className="flex items-center justify-between gap-3 border-b border-line bg-surface/90 px-5 py-3">
             <div className="flex items-center gap-2 font-mono text-xs text-muted">
               <span

@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 
 import { MarketingFooter } from '@/components/layout/MarketingFooter'
 import { MarketingHeader } from '@/components/layout/MarketingHeader'
+import { BackToTop } from '@/components/ui/BackToTop'
 
 export function MarketingLayout() {
   const location = useLocation()
@@ -21,6 +22,7 @@ export function MarketingLayout() {
         </div>
       </main>
       <MarketingFooter />
+      <BackToTop />
     </div>
   )
 }

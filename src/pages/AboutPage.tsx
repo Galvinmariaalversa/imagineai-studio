@@ -147,21 +147,20 @@ export function AboutPage() {
             title="Four things we refuse to trade."
             description="These are not values on a wall. They are constraints we use when a feature is tempting and the studio is already working."
           />
-          <Reveal className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {principles.map((principle, index) => (
-              <article
-                key={principle.title}
-                className="flex flex-col gap-3 rounded-lg border border-line bg-surface/80 p-6"
-              >
-                <span className="inline-flex items-center gap-2 font-mono text-xs text-safelight-hover">
-                  <ApertureIcon className="size-4" />
-                  0{index + 1}
-                </span>
-                <h3 className="text-lg font-semibold text-paper">{principle.title}</h3>
-                <p className="text-sm leading-relaxed text-muted">{principle.copy}</p>
-              </article>
+              <Reveal key={principle.title} delay={index * 50} className="h-full">
+                <article className="flex h-full flex-col gap-3 rounded-lg border border-line bg-surface/80 p-6">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-safelight-hover">
+                    <ApertureIcon className="size-4" />
+                    0{index + 1}
+                  </span>
+                  <h3 className="text-lg font-semibold text-paper">{principle.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted">{principle.copy}</p>
+                </article>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 

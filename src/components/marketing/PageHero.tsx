@@ -11,15 +11,15 @@ export interface PageHeroProps {
 }
 
 const sizes = {
-  sm: 'text-[clamp(2.2rem,4.5vw,3.5rem)]',
-  md: 'text-[clamp(2.6rem,5.5vw,4.5rem)]',
-  lg: 'text-[clamp(3rem,7vw,6rem)]',
+  sm: 'text-[clamp(1.85rem,4.5vw,3.25rem)]',
+  md: 'text-[clamp(2.1rem,5.2vw,4rem)]',
+  lg: 'text-[clamp(2.35rem,6vw,4.75rem)]',
 }
 
 export function PageHero({ title, description, children, className, size = 'md' }: PageHeroProps) {
   return (
     <section className={cn('border-b border-line', className)}>
-      <div className="container-marketing py-14 sm:py-20">
+      <div className="container-marketing py-11 sm:py-16 lg:py-20">
         <div className="flex max-w-4xl flex-col gap-5">
           <h1
             className={cn(

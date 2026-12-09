@@ -18,7 +18,7 @@ export function SectionHeading({ title, description, action, className }: Sectio
       )}
     >
       <div className="flex max-w-2xl flex-col gap-2">
-        <h2 className="font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold leading-[1.06] tracking-tight text-paper">
+        <h2 className="font-display text-[clamp(1.65rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-tight text-paper">
           {title}
         </h2>
         {description ? (
