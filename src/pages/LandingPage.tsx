@@ -9,7 +9,8 @@ import { PromptCard } from '@/components/marketing/PromptCard'
 import { SectionHeading } from '@/components/marketing/SectionHeading'
 import { AccordionItem } from '@/components/ui/Accordion'
 import { Badge } from '@/components/ui/Badge'
-import { Button, buttonClassName } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import {
   ArrowRightIcon,
   ApertureIcon,

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import { buttonClassName } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import { ApertureIcon } from '@/components/ui/Icons'
 
 export function NotFoundPage() {

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 
 import { Badge } from '@/components/ui/Badge'
-import { Button, buttonClassName } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import { CopyIcon, SparkIcon } from '@/components/ui/Icons'
 import { SafeImage } from '@/components/ui/SafeImage'
-import { useToast } from '@/components/ui/Toast'
+import { useToast } from '@/components/ui/toastContext'
 import type { PromptTemplate } from '@/data/prompts'
 
 export function PromptCard({ prompt }: { prompt: PromptTemplate }) {

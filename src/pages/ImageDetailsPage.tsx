@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 
 import { ImageCard } from '@/components/marketing/ImageCard'
 import { Badge } from '@/components/ui/Badge'
-import { Button, buttonClassName } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import { EmptyState } from '@/components/ui/EmptyState'
 import {
   ArrowLeftIcon,
@@ -18,7 +19,7 @@ import {
   SparkIcon,
 } from '@/components/ui/Icons'
 import { SafeImage } from '@/components/ui/SafeImage'
-import { useToast } from '@/components/ui/Toast'
+import { useToast } from '@/components/ui/toastContext'
 import { getShowcaseImage, showcaseImages } from '@/data/showcase'
 import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/format'

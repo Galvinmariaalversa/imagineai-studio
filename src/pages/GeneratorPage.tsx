@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 
 import { Alert } from '@/components/ui/Alert'
 import { Badge } from '@/components/ui/Badge'
-import { Button, buttonClassName } from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import {
   ApertureIcon,
   ArrowRightIcon,
@@ -21,7 +22,7 @@ import { SafeImage } from '@/components/ui/SafeImage'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Select } from '@/components/ui/Select'
 import { Textarea } from '@/components/ui/Textarea'
-import { useToast } from '@/components/ui/Toast'
+import { useToast } from '@/components/ui/toastContext'
 import { showcaseImages, type ShowcaseImage } from '@/data/showcase'
 import { cropDataUrlToAspectRatio, generateImageBatch, type GeneratedAsset } from '@/lib/ai'
 import { cn } from '@/lib/cn'

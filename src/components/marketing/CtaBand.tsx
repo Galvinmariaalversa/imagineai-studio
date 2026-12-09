@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import { buttonClassName } from '@/components/ui/Button'
+import { buttonClassName } from '@/components/ui/buttonStyles'
 import { ArrowRightIcon } from '@/components/ui/Icons'
 
 export interface CtaBandProps {
