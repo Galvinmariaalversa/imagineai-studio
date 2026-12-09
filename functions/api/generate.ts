@@ -8,8 +8,8 @@ interface Env {
 
 const MODEL_MAP: Record<string, string> = {
   'flux-pro': '@cf/black-forest-labs/flux-1-schnell',
-  'sdxl-lightning': '@cf/bytedance/stable-diffusion-xl-lightning',
-  'photoreal-v4': '@cf/stabilityai/stable-diffusion-xl-base-1.0',
+  'sdxl-lightning': '@cf/leonardo/phoenix-1.0',
+  'photoreal-v4': '@cf/leonardo/lucid-origin',
   'concept-v2': '@cf/black-forest-labs/flux-1-schnell',
 }
 
@@ -47,10 +47,7 @@ function buildCfPayload(
     }
   }
 
-  const isLightning = cfModel.includes('lightning')
-  const numSteps = isLightning
-    ? Math.min(8, Math.max(2, Math.round((Number(input.steps) || 24) / 6)))
-    : Math.min(20, Math.max(10, Math.round(Number(input.steps) || 20)))
+  const numSteps = Math.min(25, Math.max(10, Math.round(Number(input.steps) || 20)))
 
   return {
     prompt: input.prompt,
@@ -160,8 +157,9 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     }
 
     const buffer = await cfRes.arrayBuffer()
+    const mime = contentType.includes('jpeg') ? 'image/jpeg' : 'image/png'
     return json({
-      image: `data:image/png;base64,${arrayBufferToBase64(buffer)}`,
+      image: `data:${mime};base64,${arrayBufferToBase64(buffer)}`,
       model: cfModel,
       durationMs: Date.now() - startedAt,
     })
