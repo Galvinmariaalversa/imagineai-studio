@@ -82,11 +82,8 @@ export function BootScreen() {
         </div>
 
         <div className="boot-word flex flex-col items-center gap-2">
-          <p className="font-display text-2xl font-bold leading-none tracking-tight text-paper">
-            Imagine
-            <span className="ml-1.5 rounded border border-line bg-raised px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-muted">
-              AI
-            </span>
+          <p className="font-display text-2xl font-bold leading-none tracking-[-0.03em] text-paper">
+            Imagine<span className="font-semibold text-safelight-hover">AI</span>
           </p>
           <p className="font-mono text-xs tracking-wide text-subtle">Loading workspace…</p>
         </div>

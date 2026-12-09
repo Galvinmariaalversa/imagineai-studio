@@ -3,35 +3,49 @@ import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
 export function BrandMark({ className }: { className?: string }) {
-  const gradId = useId()
+  const uid = useId()
+  const bgId = `${uid}-bg`
+  const prismId = `${uid}-prism`
 
   return (
     <svg
       viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
-      className={cn('size-8 shrink-0', className)}
+      className={cn(
+        'size-8 shrink-0 drop-shadow-[0_2px_6px_rgba(108,71,255,0.28)] transition-transform duration-300 ease-out group-hover/logo:scale-[1.04]',
+        className,
+      )}
     >
       <defs>
-        <linearGradient id={gradId} x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#9175FF" />
-          <stop offset="55%" stopColor="#7C5CFF" />
-          <stop offset="100%" stopColor="#22D3EE" />
+        <linearGradient id={bgId} x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8B6FFF" />
+          <stop offset="55%" stopColor="#6C47FF" />
+          <stop offset="100%" stopColor="#4338CA" />
+        </linearGradient>
+        <linearGradient id={prismId} x1="9" y1="9" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E0E7FF" />
         </linearGradient>
       </defs>
-      <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8" fill="#101218" stroke="#2D3244" strokeWidth="1.5" />
-      <path
-        d="M7.5 11V8.5C7.5 7.95 7.95 7.5 8.5 7.5H11M21 7.5H23.5C24.05 7.5 24.5 7.95 24.5 8.5V11M24.5 21V23.5C24.5 24.05 24.05 24.5 23.5 24.5H21M11 24.5H8.5C7.95 24.5 7.5 24.05 7.5 23.5V21"
-        stroke="#646C84"
-        strokeWidth="1.35"
-        strokeLinecap="round"
+      <rect width="32" height="32" rx="9" fill={`url(#${bgId})`} />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="30.5"
+        height="30.5"
+        rx="8.25"
+        stroke="#FFFFFF"
+        strokeOpacity="0.2"
+        strokeWidth="1.5"
       />
+      <circle cx="16" cy="16" r="8.2" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="1.2" />
       <path
-        d="M16 6.8L18.2 13.8L25.2 16L18.2 18.2L16 25.2L13.8 18.2L6.8 16L13.8 13.8Z"
-        fill={`url(#${gradId})`}
-        className="transition-transform duration-300 ease-out origin-center group-hover/logo:scale-105"
+        d="M16 7L18.3 13.7L25 16L18.3 18.3L16 25L13.7 18.3L7 16L13.7 13.7Z"
+        fill={`url(#${prismId})`}
       />
-      <circle cx="16" cy="16" r="1.8" fill="#08090D" />
+      <circle cx="16" cy="16" r="1.75" fill="#4338CA" />
+      <circle cx="23" cy="9" r="1.5" fill="#22D3EE" />
     </svg>
   )
 }
@@ -40,11 +54,8 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn('group/logo inline-flex items-center gap-2.5', className)}>
       <BrandMark />
-      <span className="font-display text-[19px] font-bold leading-none tracking-tight text-paper">
-        Imagine
-        <span className="ml-1 rounded border border-line bg-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-muted">
-          AI
-        </span>
+      <span className="font-display text-[19px] font-bold leading-none tracking-[-0.03em] text-paper">
+        Imagine<span className="font-semibold text-safelight-hover">AI</span>
       </span>
     </span>
   )
