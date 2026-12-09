@@ -38,10 +38,10 @@ const models: Array<{
   multiplier: number
   speed: string
 }> = [
-  { id: 'flux-pro', name: 'Imagine Flux 1.1', tag: 'Balanced', multiplier: 1, speed: '~3.2s' },
-  { id: 'sdxl-lightning', name: 'SDXL Lightning', tag: 'Fast', multiplier: 0.5, speed: '~1.4s' },
-  { id: 'photoreal-v4', name: 'Photoreal v4', tag: 'Ultra', multiplier: 2, speed: '~4.8s' },
-  { id: 'concept-v2', name: 'Concept Diffusion', tag: 'Stylized', multiplier: 1, speed: '~2.9s' },
+  { id: 'flux-pro', name: 'FLUX.1 Schnell', tag: 'Fast', multiplier: 1, speed: '~3s' },
+  { id: 'sdxl-lightning', name: 'Leonardo Phoenix 1.0', tag: 'Balanced', multiplier: 1, speed: '~5s' },
+  { id: 'photoreal-v4', name: 'Leonardo Lucid Origin', tag: 'Ultra', multiplier: 2, speed: '~6s' },
+  { id: 'concept-v2', name: 'FLUX.1 Concept', tag: 'Stylized', multiplier: 1, speed: '~3s' },
 ]
 
 const ratioMeta: Array<{ value: Ratio; w: number; h: number }> = [
